@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Cajita</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="marca">🐷 Mi Cajita</div>
+    <nav id="menu">
+      <button data-vista="inicio" class="activo">Inicio</button>
+      <button data-vista="ingresos">Ingresos</button>
+      <button data-vista="gastos">Gastos</button>
+      <button data-vista="ahorros">Cajita</button>
+      <button data-vista="retiros">Retiros</button>
+      <button data-vista="ajustes">Ajustes</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="vista activa">
+      <div id="aviso" class="aviso"></div>
+      <div class="tarjetas">
+        <article class="t-verde"><span>Disponible (fuera de la caja)</span><strong id="kDisponible"></strong></article>
+        <article class="t-azul"><span>En la cajita</span><strong id="kCaja"></strong></article>
+        <article class="t-turquesa"><span>Ingresos de esta semana</span><strong id="kIngresos"></strong></article>
+        <article class="t-coral"><span>Gastos de esta semana</span><strong id="kGastos"></strong></article>
+      </div>
+      <div class="panel">
+        <h2>Meta: S/ 20,000</h2>
+        <div class="progreso"><div id="barraMeta"></div></div>
+        <p id="textoMeta"></p>
+      </div>
+      <div class="dos">
+        <div class="panel ancho"><h2>Últimas 8 semanas</h2><div class="grafico"><canvas id="gSemanas"></canvas></div></div>
+        <div class="panel"><h2>% de la meta</h2><div class="grafico"><canvas id="gMeta"></canvas></div></div>
+        <div class="panel"><h2>¿En qué gasto? (%)</h2><div class="grafico"><canvas id="gCategorias"></canvas></div></div>
+      </div>
+    </section>
+
+    <section id="ingresos" class="vista">
+      <form class="panel formulario" id="fIngreso">
+        <h2>Nuevo ingreso</h2>
+        <label>Monto (S/)<input name="monto" type="number" step="0.01" min="0.01" required></label>
+        <label>Fecha<input name="fecha" type="date" required></label>
+        <label>¿Cómo lo gané?<input name="detalle" maxlength="120" required placeholder="Ej: trabajo de fin de semana"></label>
+        <button class="btn verde">Guardar ingreso</button>
+      </form>
+      <div class="panel"><h2>Historial de ingresos</h2><div class="tabla" id="tIngresos"></div></div>
+    </section>
+
+    <section id="gastos" class="vista">
+      <form class="panel formulario" id="fGasto">
+        <h2>Nuevo gasto</h2>
+        <label>Monto (S/)<input name="monto" type="number" step="0.01" min="0.01" required></label>
+        <label>Fecha<input name="fecha" type="date" required></label>
+        <label>¿En qué gasté?<input name="detalle" maxlength="120" required placeholder="Ej: hamburguesa"></label>
+        <label>Categoría
+          <select name="categoria">
+            <option>Comida</option><option>Transporte / gasolina</option><option>Servicios</option>
+            <option>Salud</option><option>Estudios / trabajo</option><option>Diversión</option><option>Otros</option>
+          </select>
+        </label>
+        <button class="btn coral">Guardar gasto</button>
+      </form>
+      <div class="panel"><h2>Historial de gastos</h2><div class="tabla" id="tGastos"></div></div>
+    </section>
+
+    <section id="ahorros" class="vista">
+      <div class="panel">
+        <h2>Toca poner en la cajita</h2>
+        <div id="pendiente"></div>
+        <p class="nota">Si ya tenías dinero guardado antes de usar la web, regístralo una sola vez.</p>
+        <button class="btn gris" id="bInicial">Registrar dinero que ya tenía en la caja</button>
+        <button class="btn gris" id="bCalendario">Recordatorio de los lunes para mi calendario</button>
+      </div>
+      <div class="panel">
+        <h2>Tablero de mi cajita</h2>
+        <p id="textoTablero" class="nota"></p>
+        <div class="tablero-marco"><div id="tablero"></div></div>
+      </div>
+      <div class="panel"><h2>Movimientos de la cajita</h2><div class="tabla" id="tAhorros"></div></div>
+    </section>
+
+    <section id="retiros" class="vista">
+      <div class="panel alerta-roja">
+        <h2>🚨 Retirar de la cajita (solo urgencias)</h2>
+        <p>En la caja tienes <strong id="rCaja"></strong>. Antes de retirar, usa tu dinero disponible: <strong id="rDisp"></strong>.</p>
+      </div>
+      <form class="panel formulario" id="fRetiro">
+        <label>Monto (S/)<input name="monto" type="number" step="0.01" min="0.01" required></label>
+        <label>Tipo de urgencia
+          <select name="categoria" required>
+            <option value="">Elige…</option><option>Salud</option><option>Accidente</option>
+            <option>Vivienda</option><option>Estudios / trabajo</option><option>Familia</option>
+          </select>
+        </label>
+        <label class="completo">Explica la urgencia (mínimo 20 letras)<textarea name="detalle" rows="3" maxlength="300" required></textarea></label>
+        <button class="btn rojo">Solicitar retiro</button>
+      </form>
+      <div class="panel"><h2>Retiros hechos</h2><div class="tabla" id="tRetiros"></div></div>
+    </section>
+
+    <section id="ajustes" class="vista">
+      <form class="panel formulario" id="fAjustes">
+        <h2>Cómo calcular la cajita</h2>
+        <label>Porcentaje
+          <select name="porcentaje">
+            <option value="auto">Automático (según cuánto gasté)</option>
+            <option value="20">20%</option><option value="30">30%</option>
+            <option value="40">40%</option><option value="50">50%</option>
+          </select>
+        </label>
+        <label>Reservar cada semana para otros gastos (S/)<input name="reserva" type="number" step="0.01" min="0"></label>
+        <button class="btn verde">Guardar ajustes</button>
+      </form>
+      <div class="panel">
+        <h2>Mis datos</h2>
+        <p id="modo" class="nota"></p>
+        <button class="btn gris" id="bExportar">Descargar copia de seguridad</button>
+        <button class="btn gris" id="bImportar">Restaurar copia</button>
+        <button class="btn gris" id="bSalir" hidden>Cerrar sesión</button>
+        <input type="file" id="archivo" accept="application/json" hidden>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/tablero.js"></script>
+  <script src="js/logica.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
